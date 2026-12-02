@@ -65,5 +65,4 @@ LABEL Poky (Yocto Project Reference Distro)
 	KERNEL ../zImage
 	FDTDIR ../
 	APPEND root=/dev/mmcblk0p2 rootwait rw earlycon console=${console},${baudrate}
-  # APPEND root=/dev/mmcblk0p2 rootwait rw earlycon console=${console},${baudrate}
 ```
