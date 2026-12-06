@@ -1,0 +1,25 @@
+From 5d666bc51336a5e758bd346396cb934f9deed709 Mon Sep 17 00:00:00 2001
+From: thuy <thuy>
+Date: Sat, 5 Dec 2026 15:28:10 +0000
+Subject: [PATCH] changed the goodbye message
+
+---
+ main.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/main.c b/main.c
+index 574e069..ef5950d 100644
+--- a/main.c
++++ b/main.c
+@@ -1,6 +1,6 @@
+ #include <stdio.h>
+ 
+ int main() {
+-    printf("Hello World!\n");
++    printf("Goodbye, World!\n");
+     return 0;
+ }
+\ No newline at end of file
+-- 
+2.34.1
+
