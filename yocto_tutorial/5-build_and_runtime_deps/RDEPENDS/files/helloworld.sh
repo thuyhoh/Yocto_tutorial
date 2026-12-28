@@ -1,1 +1,0 @@
-echo "hello world bash\n"
