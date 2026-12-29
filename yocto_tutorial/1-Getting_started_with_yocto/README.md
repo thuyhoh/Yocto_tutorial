@@ -144,24 +144,76 @@ BBLAYERS ?= " \
 
 3. Khi chia sẻ một `SSTATE_DIR` chung giữa các thư mục build (hoặc các nhánh lab), những gói không thay đổi đầu vào sẽ hoàn tất rất nhanh.
 
-## III. Các lệnh BitBake & Layer cơ bản
-
-Một số lệnh thường dùng nhất khi làm quen và kiểm tra hệ thống:
-
+## III. Các lệnh BitBake cơ bản
+### 1. Khởi tạo môi trường và build cơ bản
+- Khởi tạo môi trường
 ```
-# Kiểm tra danh sách layer và mức độ ưu tiên
+source oe-init-build-env <build_dir>
+```
+- Build một recipe hoặc image:
+```
+bitbake <recipe/image>
+``` 
+- Build SDK / toolchain:
+```
+bitbake -c populate_sdk <image>
+```
+### 2. Làm việc với Task của Recipe
+- Liệt kê các task của một recipe
+```
+bitbake -c listtasks <recipe>
+```
+- Chạy một task cụ thể
+```
+bitbake -c <task> <recipe>
+bitbake -c <task> -f <recipe>
+```
+- Mở shell tương tác bên trong môi trường build của recipe (rất hữu ích khi debug code/patch)
+```
+bitbake -c devshell <recipe>
+```
+### 3. Dọn dẹp và rebuild (clean, cleansstate, cleanall)
+- Xóa thư mục làm việc (work) của recipe => Muốn build lại từ đầu ở lần chạy sau nhưng giữ shared state cache
+```
+bitbake -c clean <recipe>
+```
+- Xóa work + sstate cache của recipe => Sửa recipe, .bbappend, biến cấu hình và muốn buộc rebuild sạch
+```
+bitbake -c cleansstate <recipe>
+```
+- Xóa work, sstate cache + file tải về (downloads) => File nguồn bị lỗi/hỏng hoặc muốn tải lại hoàn toàn từ đầu
+```
+bitbake -c cleanall <recipe>
+```
+
+### 4. Kiểm tra cấu hình, biến và phụ thuộc
+- Xem giá trị biến sau khi BitBake phân giải (gồm layer, .conf, .bbappend)
+```
+bitbake -e <recipe> | grep "^VAR_NAME="
+```
+- Kiểm tra các layer đang được kích hoạt
+```
 bitbake-layers show-layers
+```
+- Liệt kê tất cả recipe và layer chứa chúng
+```
+bitbake-layers show-recipes
+```
+```
+bitbake-layers show-appends <recipe>
+```
+```
+bitbake -g <recipe>
+```
 
-# Tìm kiếm recipe có sẵn trong các layer hiện tại
-bitbake-layers show-recipes | grep <ten-goi>
-
-# Build toàn bộ image cơ bản cho target đã cấu hình trong MACHINE
-bitbake core-image-minimal
-
-# Chạy riêng một task của recipe (ví dụ: fetch, compile, cleanall, cleansstate)
-bitbake <recipe-name> -c <task-name>
-
-# Xem giá trị cuối cùng và lịch sử gán của một biến trong ngữ cảnh recipe
-bitbake -e <recipe-name> | grep ^TEN_BIEN=
-
+### 5. Làm việc với Layer (bitbake-layers)
+```
+bitbake-layers create-layer <path/to/meta-\<layer>>
+bitbake-layers add-layer <path/to/meta-\<layer>>
+bitbake-layers remove-layer <path/to/meta-\<layer>>
+bitbake-layers show-overlayed
+```
+### 6. Tạo và thêm Recipe tự động (recipetool)
+```
+recipetool create -o <recipe_name/path_to_des> <path/uri_source>
 ```
